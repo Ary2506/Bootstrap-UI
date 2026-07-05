@@ -1,0 +1,422 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #212529;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+/* Brand name */
+#mainNavbar .navbar-brand {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+/* Nav links */
+#mainNavbar .nav-link {
+  font-size: 0.875rem;
+  color: #555;
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+  transition: color 0.15s ease;
+}
+
+#mainNavbar .nav-link:hover {
+  color: #000;
+}
+
+#mainNavbar .nav-link.active {
+  color: #000;
+  font-weight: 600;
+}
+
+/* Search input */
+#navbar-search-input {
+  font-size: 0.875rem;
+}
+
+/* Search button */
+#navbar-search-btn {
+  font-size: 0.875rem;
+}
+
+/* Fixed height carousel image */
+.carousel-slide-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Slide caption */
+.carousel-caption {
+  bottom: 2rem;
+}
+
+.carousel-slide-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+  margin-bottom: 0.35rem;
+}
+
+.carousel-slide-desc {
+  font-size: 0.85rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+  margin-bottom: 0.75rem;
+}
+
+.flex-row-custom {
+  display: flex;            
+  flex-direction: row;      
+  gap: 24px;                
+  align-items: flex-start;  
+  justify-content: space-between;
+}
+
+/* Each flex item: equal width, column layout inside */
+.flex-item-custom {
+  flex: 1 1 0;              
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Placeholder image fills item width */
+.flex-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #dee2e6;
+  background-color: #cccccc;
+}
+
+/* Description text below image */
+.flex-desc {
+  font-size: 0.82rem;
+  color: #555;
+  margin-top: 8px;
+  margin-bottom: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.photo-grid-custom {
+  display: grid;
+
+  /* 4 equal columns */
+  grid-template-columns: repeat(4, 1fr);
+
+  grid-template-rows: 130px 130px 280px;
+
+  gap: 10px;
+}
+
+/* ── Grid cells ── */
+
+/* Default cell */
+.grid-cell {
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+  background-color: #cccccc;
+}
+
+/* FEATURED: column 1, spans rows 1 AND 2 (tall left image) */
+.grid-cell--featured {
+  grid-column: 1;         /* stay in column 1 */
+  grid-row: 1 / span 2;  /* span rows 1 and 2 */
+}
+
+/* SMALL: 6 cells auto-placed by CSS Grid into cols 2-4, rows 1-2 */
+.grid-cell--small {
+  /* CSS Grid auto-placement fills these correctly after the featured item */
+}
+
+/* BOTTOM-LEFT: spans columns 1-2, sits in row 3 */
+.grid-cell--bottom-left {
+  grid-column: 1 / span 2;  /* col 1 and col 2 */
+  grid-row: 3;
+}
+
+/* BOTTOM-RIGHT: spans columns 3-4, sits in row 3 */
+.grid-cell--bottom-right {
+  grid-column: 3 / span 2;  /* col 3 and col 4 */
+  grid-row: 3;
+}
+
+/* All grid images fill their cell completely */
+.grid-cell-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-custom {
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.375rem;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-custom:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-4px);
+}
+
+/* Card title */
+.card-custom .card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+/* Card description text */
+.card-custom .card-text {
+  font-size: 0.82rem;
+  color: #555;
+  line-height: 1.4;
+  margin-bottom: 0;
+}
+
+/* CTA button – smooth hover transition */
+.btn-card-cta {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.85rem;
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.btn-card-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+}
+
+.footer-custom {
+  font-size: 0.82rem;
+  color: #555;
+}
+
+/* Column headings */
+.footer-heading {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer link list */
+.footer-link-list {
+  line-height: 2;
+}
+
+/* Footer links */
+.footer-link {
+  color: #0d6efd;
+  font-size: 0.82rem;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: #0a58ca;
+}
+
+/* Bottom bar: copyright left, button right */
+.footer-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #dee2e6;
+}
+
+/* Copyright text */
+.footer-copyright {
+  font-size: 0.78rem;
+  color: #666;
+}
+
+/* Back to Top button */
+.back-to-top-btn {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-to-top-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+}
+
+
+/* ── Tablet: ≤ 991px ── */
+@media (max-width: 991.98px) {
+
+  /* Carousel: shorter on tablet */
+  .carousel-slide-img {
+    height: 320px;
+  }
+
+  /* Flex: 2 items per row on tablet; justify-content:center
+     so the lone 3rd item (row 2) is centered */
+  .flex-row-custom {
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+  .flex-item-custom {
+    flex: 0 0 calc(50% - 8px);
+  }
+
+  .photo-grid-custom {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 100px 100px 200px;  /* shorter than desktop */
+  }
+
+  /* Keep the same positioning as desktop — no overrides needed */
+  .grid-cell--featured {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .grid-cell--bottom-left {
+    grid-column: 1 / span 2;
+    grid-row: 3;
+  }
+  .grid-cell--bottom-right {
+    grid-column: 3 / span 2;
+    grid-row: 3;
+  }
+
+}
+
+/* ── Mobile: ≤ 767px ── */
+@media (max-width: 767.98px) {
+
+  /* Carousel: shorter on mobile */
+  .carousel-slide-img {
+    height: 240px;
+  }
+
+  .carousel-slide-title {
+    font-size: 1rem;
+  }
+
+  .carousel-slide-desc {
+    font-size: 0.8rem;
+    display: none; /* hide on very small screens to save space */
+  }
+
+  /* Flex: single column on mobile */
+  .flex-row-custom {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .flex-item-custom {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  /* Grid: 2-column on mobile */
+  .photo-grid-custom {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 120px 120px 120px 120px 200px;
+    gap: 6px;
+  }
+
+  /* Featured: full width, no row span on mobile */
+  .grid-cell--featured {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+
+  /* Small images: auto-placed, 2 per row */
+  .grid-cell--small {
+    /* auto-placement handles this */
+  }
+
+  /* Bottom images: each full width */
+  .grid-cell--bottom-left {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .grid-cell--bottom-right {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  /* Footer bottom: stack vertically */
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+}
+
+/* ── Extra-small: ≤ 479px ── */
+@media (max-width: 479.98px) {
+
+  .carousel-slide-img {
+    height: 180px;
+  }
+
+  /* Grid: single column on very small phones */
+  .photo-grid-custom {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 6px;
+  }
+
+  .grid-cell--featured,
+  .grid-cell--bottom-left,
+  .grid-cell--bottom-right {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .grid-cell-img {
+    min-height: 160px;
+  }
+
+}

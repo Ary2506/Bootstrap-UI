@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Complex UI – A responsive Bootstrap website showcasing navbar, carousel, flex layout, CSS grid gallery, Bootstrap cards, and footer." />
+  <title>Complex UI</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom sticky-top"
+       id="mainNavbar"
+       aria-label="Main navigation">
+    <div class="container">
+
+      <!-- Brand -->
+      <a class="navbar-brand fw-bold" href="#" id="brand-logo">Complex UI</a>
+
+      <!-- Hamburger toggle (shown only on small screens) -->
+      <button class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarContent"
+              aria-controls="navbarContent"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+              id="nav-toggle-btn">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Collapsible content -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+
+        <!-- Navigation Links -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0" id="nav-links-list">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#hero" id="nav-section1">Section 1</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#flex-section" id="nav-section2">Section 2</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#gallery-section" id="nav-section3">Section 3</a>
+          </li>
+        </ul>
+
+        <!-- Search bar -->
+        <form class="d-flex" role="search" id="navbar-search-form" aria-label="Site search">
+          <input class="form-control me-2"
+                 type="search"
+                 placeholder="Search"
+                 aria-label="Search"
+                 id="navbar-search-input" />
+          <button class="btn btn-outline-success" type="submit" id="navbar-search-btn">Search</button>
+        </form>
+
+      </div>
+    </div>
+  </nav>
+  <!-- END NAVBAR -->
+
+  <section id="hero" aria-label="Featured image carousel">
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+      <!-- Indicators -->
+      <div class="carousel-indicators" id="carousel-indicators">
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0"
+                class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+      </div>
+
+      <!-- Slides -->
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active" id="carousel-slide-1">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1400&auto=format&fit=crop&q=80"
+               class="d-block w-100 carousel-slide-img"
+               alt="City skyline at dusk with colorful sky" />
+          <div class="carousel-caption d-md-block" id="carousel-caption-1">
+            <h5 class="carousel-slide-title">First Slide Title</h5>
+            <p class="carousel-slide-desc">First slide description</p>
+            <a href="#" class="btn btn-primary btn-sm" id="cta-slide-1">Call to Action</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item" id="carousel-slide-2">
+          <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1400&auto=format&fit=crop&q=80"
+               class="d-block w-100 carousel-slide-img"
+               alt="Tokyo city at night with bridges and lights" />
+          <div class="carousel-caption d-md-block" id="carousel-caption-2">
+            <h5 class="carousel-slide-title">Second Slide Title</h5>
+            <p class="carousel-slide-desc">Second slide description</p>
+            <a href="#" class="btn btn-primary btn-sm" id="cta-slide-2">Call to Action</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item" id="carousel-slide-3">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1400&auto=format&fit=crop&q=80"
+               class="d-block w-100 carousel-slide-img"
+               alt="Mountain landscape with turquoise lake at sunrise" />
+          <div class="carousel-caption d-md-block" id="carousel-caption-3">
+            <h5 class="carousel-slide-title">Third Slide Title</h5>
+            <p class="carousel-slide-desc">Third slide description</p>
+            <a href="#" class="btn btn-primary btn-sm" id="cta-slide-3">Call to Action</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Prev / Next controls -->
+      <button class="carousel-control-prev" type="button"
+              data-bs-target="#mainCarousel" data-bs-slide="prev"
+              id="carousel-prev-btn" aria-label="Previous slide">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button"
+              data-bs-target="#mainCarousel" data-bs-slide="next"
+              id="carousel-next-btn" aria-label="Next slide">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+
+    </div>
+  </section>
+  
+  <section id="flex-section" class="py-5 bg-white" aria-label="Three-item flex section">
+    <div class="container">
+      <!-- Custom flex row (NOT Bootstrap row — uses custom CSS flex) -->
+      <div class="flex-row-custom" id="flex-container">
+
+        <!-- Flex Item 1 -->
+        <div class="flex-item-custom" id="flex-item-1">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Placeholder image 300 by 200 pixels"
+               class="flex-img" />
+          <p class="flex-desc">Short description</p>
+        </div>
+
+        <!-- Flex Item 2 -->
+        <div class="flex-item-custom" id="flex-item-2">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Placeholder image 300 by 200 pixels"
+               class="flex-img" />
+          <p class="flex-desc">Short description</p>
+        </div>
+
+        <!-- Flex Item 3 -->
+        <div class="flex-item-custom" id="flex-item-3">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Placeholder image 300 by 200 pixels"
+               class="flex-img" />
+          <p class="flex-desc">Short description</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- END FLEX SECTION -->
+
+  <section id="gallery-section" class="py-5 bg-light" aria-label="CSS Grid photo gallery">
+    <div class="container">
+
+      <div class="photo-grid-custom" id="photo-gallery-grid"
+           role="list" aria-label="Photo gallery: 3 rows, 4 columns, 9 images">
+
+        <!-- Image 1: FEATURED – column 1, spans 2 rows -->
+        <figure class="grid-cell grid-cell--featured" role="listitem" id="grid-img-1">
+          <img src="https://placehold.co/300x400/CCCCCC/6C757D?text=300+x+200"
+               alt="Featured gallery image, large, spanning two rows"
+               class="grid-cell-img" />
+        </figure>
+
+        <!-- Images 2–4: small, row 1, columns 2-4 (auto-placed) -->
+        <figure class="grid-cell grid-cell--small" role="listitem" id="grid-img-2">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 2"
+               class="grid-cell-img" />
+        </figure>
+
+        <figure class="grid-cell grid-cell--small" role="listitem" id="grid-img-3">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 3"
+               class="grid-cell-img" />
+        </figure>
+
+        <figure class="grid-cell grid-cell--small" role="listitem" id="grid-img-4">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 4"
+               class="grid-cell-img" />
+        </figure>
+
+        <!-- Images 5–7: small, row 2, columns 2-4 (auto-placed) -->
+        <figure class="grid-cell grid-cell--small" role="listitem" id="grid-img-5">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 5"
+               class="grid-cell-img" />
+        </figure>
+
+        <figure class="grid-cell grid-cell--small" role="listitem" id="grid-img-6">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 6"
+               class="grid-cell-img" />
+        </figure>
+
+        <figure class="grid-cell grid-cell--small" role="listitem" id="grid-img-7">
+          <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 7"
+               class="grid-cell-img" />
+        </figure>
+
+        <!-- Image 8: BOTTOM-LEFT – cols 1–2, row 3 -->
+        <figure class="grid-cell grid-cell--bottom-left" role="listitem" id="grid-img-8">
+          <img src="https://placehold.co/600x300/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 8, large bottom left"
+               class="grid-cell-img" />
+        </figure>
+
+        <!-- Image 9: BOTTOM-RIGHT – cols 3–4, row 3 -->
+        <figure class="grid-cell grid-cell--bottom-right" role="listitem" id="grid-img-9">
+          <img src="https://placehold.co/600x300/CCCCCC/6C757D?text=300+x+200"
+               alt="Gallery image 9, large bottom right"
+               class="grid-cell-img" />
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="cards-section" class="py-5 bg-white" aria-label="Cards section">
+    <div class="container">
+      <div class="row g-4" id="card-row">
+
+        <!-- Card 1 -->
+        <div class="col-12 col-md-4">
+          <div class="card h-100 card-custom shadow-sm" id="card-1">
+            <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+                 class="card-img-top"
+                 alt="Card image 1 – 300 by 200 placeholder" />
+            <div class="card-body">
+              <h5 class="card-title" id="card-title-1">Card Title</h5>
+              <p class="card-text" id="card-text-1">Card description</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="#" class="btn btn-primary btn-card-cta" id="cta-card-1">Call to Action</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-md-4">
+          <div class="card h-100 card-custom shadow-sm" id="card-2">
+            <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+                 class="card-img-top"
+                 alt="Card image 2 – 300 by 200 placeholder" />
+            <div class="card-body">
+              <h5 class="card-title" id="card-title-2">Card Title</h5>
+              <p class="card-text" id="card-text-2">Card description</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="#" class="btn btn-primary btn-card-cta" id="cta-card-2">Call to Action</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-md-4">
+          <div class="card h-100 card-custom shadow-sm" id="card-3">
+            <img src="https://placehold.co/300x200/CCCCCC/6C757D?text=300+x+200"
+                 class="card-img-top"
+                 alt="Card image 3 – 300 by 200 placeholder" />
+            <div class="card-body">
+              <h5 class="card-title" id="card-title-3">Card Title</h5>
+              <p class="card-text" id="card-text-3">Card description</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="#" class="btn btn-primary btn-card-cta" id="cta-card-3">Call to Action</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer" class="footer-custom bg-light border-top" role="contentinfo">
+    <div class="container py-4">
+      <div class="row g-4" id="footer-row">
+
+        <!-- Column 1: Useful Links -->
+        <div class="col-12 col-md-4" id="footer-col-useful">
+          <h6 class="footer-heading">Useful Links</h6>
+          <ul class="footer-link-list" aria-label="Useful links">
+            <li><a href="#" class="footer-link" id="fl-link1">Link 1</a></li>
+            <li><a href="#" class="footer-link" id="fl-link2">Link 2</a></li>
+            <li><a href="#" class="footer-link" id="fl-link3">Link 3</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: More Links -->
+        <div class="col-12 col-md-4" id="footer-col-more">
+          <h6 class="footer-heading">More Links</h6>
+          <ul class="footer-link-list" aria-label="More links">
+            <li><a href="#" class="footer-link" id="fl-link4">Link 4</a></li>
+            <li><a href="#" class="footer-link" id="fl-link5">Link 5</a></li>
+            <li><a href="#" class="footer-link" id="fl-link6">Link 6</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact Us -->
+        <div class="col-12 col-md-4" id="footer-col-contact">
+          <h6 class="footer-heading">Contact Us</h6>
+          <ul class="footer-link-list" aria-label="Contact information">
+            <li>Email: <a href="mailto:example@example.com" class="footer-link" id="footer-email">example@example.com</a></li>
+            <li>Phone: <a href="tel:+15551234567" class="footer-link" id="footer-phone">+1 (555) 123-4567</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /.row -->
+
+      <!-- Footer bottom: copyright + Back to Top -->
+      <div class="footer-bottom-bar" id="footer-bottom">
+        <p class="footer-copyright mb-0" id="footer-copyright">
+          &copy; 2023 Complex UI. All Rights Reserved.
+        </p>
+        <!-- Back to Top button – blue to match design -->
+        <a href="#" class="btn btn-primary btn-sm back-to-top-btn" id="back-to-top-btn"
+           aria-label="Scroll back to top of page">Back to Top</a>
+      </div>
+
+    </div>
+  </footer>
+  <!-- END FOOTER -->
+
+
+  <!-- Bootstrap 5 JS Bundle (includes Popper.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script>
+    // Smooth scroll to top when "Back to Top" is clicked
+    document.getElementById('back-to-top-btn').addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
